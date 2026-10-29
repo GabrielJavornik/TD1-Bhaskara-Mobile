@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="BhaskaraApp.MainPage" Title="Calculadora de Bhaskara">
+  <ScrollView>
+    <VerticalStackLayout Padding="24,32" Spacing="20" MaximumWidthRequest="560" HorizontalOptions="Fill">
+      <Label Text="TDE 01  /  APLICATIVO 2" TextColor="{StaticResource Accent}" FontSize="12" FontAttributes="Bold" />
+      <VerticalStackLayout Spacing="8">
+        <Label Text="Calculadora de Bhaskara" FontFamily="OpenSansSemibold" FontSize="30" SemanticProperties.HeadingLevel="Level1" />
+        <Label Text="Resolva uma equação do segundo grau. Informe os coeficientes para calcular delta e as raízes reais." TextColor="#475467" />
+      </VerticalStackLayout>
+      <Border Style="{StaticResource Card}">
+        <VerticalStackLayout Spacing="16">
+          <Label Text="ax² + bx + c = 0" FontFamily="OpenSansSemibold" FontSize="24" TextColor="{StaticResource Accent}" />
+          <VerticalStackLayout Spacing="6">
+            <Label Text="A · coeficiente quadrático" Style="{StaticResource Caption}" />
+            <Entry x:Name="AEntry" Placeholder="Ex.: 1" TextChanged="OnInputChanged" ReturnType="Next" Completed="OnACompleted" AutomationId="AEntry" SemanticProperties.Description="Coeficiente A, diferente de zero" />
+          </VerticalStackLayout>
+          <VerticalStackLayout Spacing="6">
+            <Label Text="B · coeficiente linear" Style="{StaticResource Caption}" />
+            <Entry x:Name="BEntry" Placeholder="Ex.: −3" TextChanged="OnInputChanged" ReturnType="Next" Completed="OnBCompleted" AutomationId="BEntry" SemanticProperties.Description="Coeficiente B" />
+          </VerticalStackLayout>
+          <VerticalStackLayout Spacing="6">
+            <Label Text="C · termo constante" Style="{StaticResource Caption}" />
+            <Entry x:Name="CEntry" Placeholder="Ex.: 2" TextChanged="OnInputChanged" ReturnType="Done" Completed="OnCalculateClicked" AutomationId="CEntry" SemanticProperties.Description="Coeficiente C" />
+          </VerticalStackLayout>
+          <Label Text="Aceita negativos e decimais com vírgula ou ponto. O valor de A deve ser diferente de zero." Style="{StaticResource Caption}" />
+        </VerticalStackLayout>
+      </Border>
+      <Label x:Name="ErrorLabel" IsVisible="False" TextColor="#B42318" FontAttributes="Bold" AutomationId="ErrorLabel" />
+      <Button Text="Calcular Raízes" Clicked="OnCalculateClicked" AutomationId="CalculateButton" />
+      <Button Text="Limpar campos" Clicked="OnClearClicked" BackgroundColor="Transparent" TextColor="{StaticResource Accent}" BorderColor="#D0D5DD" BorderWidth="1" AutomationId="ClearButton" />
+      <Border x:Name="ResultCard" Style="{StaticResource Card}" BackgroundColor="{StaticResource Pale}" IsVisible="False">
+        <VerticalStackLayout Spacing="10">
+          <Label Text="RESULTADO DA EQUAÇÃO" FontSize="12" FontAttributes="Bold" TextColor="{StaticResource Accent}" />
+          <Label x:Name="DeltaLabel" FontSize="24" FontFamily="OpenSansSemibold" AutomationId="DeltaLabel" />
+          <Label x:Name="CaseLabel" FontAttributes="Bold" AutomationId="CaseLabel" />
+          <Label x:Name="Root1Label" FontSize="22" IsVisible="False" AutomationId="Root1Label" />
+          <Label x:Name="Root2Label" FontSize="22" IsVisible="False" AutomationId="Root2Label" />
+        </VerticalStackLayout>
+      </Border>
+      <VerticalStackLayout Spacing="6">
+        <Label Text="Como o cálculo funciona" FontFamily="OpenSansSemibold" />
+        <Label Text="Δ = b² − 4ac&#10;x = (−b ± √Δ) / (2a)" TextColor="#475467" />
+        <Label Text="Δ &lt; 0: nenhuma raiz real.&#10;Δ = 0: uma raiz real.&#10;Δ &gt; 0: duas raízes reais." Style="{StaticResource Caption}" />
+      </VerticalStackLayout>
+    </VerticalStackLayout>
+  </ScrollView>
+</ContentPage>
